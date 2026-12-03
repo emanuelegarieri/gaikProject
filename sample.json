@@ -1,0 +1,5 @@
+{"documents":[
+{"id":"demo-i1","kind":"invoice","name":"Synthetic invoice INV-101","supplier_id":"FI12345678","document_number":"INV-101","order_reference":"PO-42","lines":[{"sku":"COFFEE","description":"Coffee beans","quantity":"10","unit":"kg","evidence":"COFFEE Coffee beans 10 kg"},{"sku":"MILK","description":"Milk","quantity":"20","unit":"L","evidence":"MILK Milk 20 L"},{"sku":"TEA","description":"Black tea","quantity":"5","unit":"box","evidence":"TEA Black tea 5 box"}]},
+{"id":"demo-d1","kind":"delivery","name":"Synthetic delivery DN-201","supplier_id":"FI12345678","document_number":"DN-201","order_reference":"PO-42","lines":[{"sku":"COFFEE","quantity":"6","unit":"kg","evidence":"COFFEE 6 kg"},{"sku":"MILK","quantity":"18","unit":"L","evidence":"MILK 18 L"}]},
+{"id":"demo-d2","kind":"delivery","name":"Synthetic delivery DN-202","supplier_id":"FI12345678","document_number":"DN-202","order_reference":"PO-42","lines":[{"sku":"COFFEE","quantity":"4","unit":"kg","evidence":"COFFEE 4 kg"},{"sku":"SUGAR","quantity":"2","unit":"kg","evidence":"SUGAR 2 kg"}]}
+]}

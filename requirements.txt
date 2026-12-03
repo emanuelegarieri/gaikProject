@@ -1,0 +1,4 @@
+gaik[extract,parser-cpu,vision-extract,source-tracing]==0.12.0
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart==0.0.34

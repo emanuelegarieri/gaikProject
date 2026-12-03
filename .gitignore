@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.log
+tmp/
+*.sqlite*
+workspace.json
+workspace.pending.json
