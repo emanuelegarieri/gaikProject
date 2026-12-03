@@ -1,0 +1,49 @@
+name: Deploy matcher to Azure
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - app.py
+      - workspace.py
+      - matcher.py
+      - index.html
+      - sample.json
+      - requirements.txt
+      - startup.sh
+      - .github/workflows/azure-deploy.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: gaik-azure-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'emanuelegarieri/gaikProject' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Package application
+        run: |
+          printf '%s\n' "$GITHUB_SHA" > deployment-revision.txt
+          zip application.zip app.py workspace.py matcher.py index.html requirements.txt sample.json startup.sh deployment-revision.txt
+      - name: Sign in with workload identity
+        uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2
+        with:
+          # Non-secret IDs for the identity scoped to this App Service.
+          client-id: f2c2e6a5-d361-4efb-8a41-253e40d820b8
+          tenant-id: 1ffa6019-4f21-4a36-a760-07609af80e8f
+          subscription-id: 695f09f3-0e68-459a-8ae2-ac62a81ba664
+      - name: Deploy to App Service
+        uses: azure/webapps-deploy@02a81bead70021f5284939794bcec79c271ab383 # v3
+        with:
+          app-name: gaikhackathlon-eg-20261203
+          package: application.zip
